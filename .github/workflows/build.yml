@@ -15,10 +15,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+      - uses: android-actions/setup-android@v3
       - name: Install Bubblewrap
         run: npm install -g @bubblewrap/cli
       - name: Build
-        run: printf 'n\n' | bubblewrap build --skipSigning
+        run: |
+          mkdir -p ~/.bubblewrap
+          echo "{\"jdkPath\": \"$JAVA_HOME\", \"androidSdkPath\": \"$ANDROID_HOME\"}" > ~/.bubblewrap/config.json
+          bubblewrap build --skipSigning
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
